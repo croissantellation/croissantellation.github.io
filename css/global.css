@@ -1,11 +1,12 @@
-body{margin:0;min-height:100vh;font-family:Georgia,serif;text-align:center;color:#f8e8cf;background:radial-gradient(ellipse at 50% 45%,#132c52,#081530 50%,#030712) fixed #030712}
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap");
+body{margin:0;min-height:100vh;font-family:Fredoka,sans-serif;text-align:center;color:#f8e8cf;background:radial-gradient(ellipse at 50% 45%,#132c52,#081530 50%,#030712) fixed #030712}
 .sky{display:grid;place-items:center;overflow:hidden}
 #space{position:fixed;inset:0;width:100%;height:100lvh;pointer-events:none}
-#map{position:relative;width:96vw;height:92vh;height:92dvh;overflow:visible;touch-action:manipulation}
+#map{position:relative;width:100vw;height:92vh;height:92dvh;overflow:visible;touch-action:manipulation}
 .line{fill:none;stroke:#f8e3bb;stroke-width:11;stroke-linecap:round;filter:drop-shadow(0 0 5px #ffd58a)}
 .draw{stroke-dasharray:1;animation:draw 1.5s ease both}
 @keyframes draw{from{stroke-dashoffset:1;opacity:0}5%{opacity:1}to{stroke-dashoffset:0}}
-.star{cursor:pointer;fill:#c9bfa8}
+.star{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;fill:#c9bfa8}
 .star.locked{opacity:.7}
 .star.done{fill:#ffd58a;filter:drop-shadow(0 0 7px #ffc45c)}
 .star.open{fill:#fff8e8;filter:drop-shadow(0 0 10px #ffe2a8)}
@@ -16,9 +17,10 @@ body{margin:0;min-height:100vh;font-family:Georgia,serif;text-align:center;color
 @keyframes arrive{from{opacity:.2}}
 .ray{fill:#ffe9b8;opacity:0;animation:ray .8s ease-out both;pointer-events:none}
 @keyframes ray{from{opacity:1;translate:0}to{opacity:0;translate:0 -130px}}
-.star:focus-visible{outline:2px solid #8cf}
+.star:focus-visible{filter:drop-shadow(0 0 12px #8cf)}
 #reset{position:fixed;top:4px;right:4px;width:44px;height:44px;background:none;border:0;color:#d33;font-size:12px;opacity:.3}
-#note{position:fixed;bottom:12px;left:0;right:0;margin:0}
+#note{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;translate:-50%;margin:0;padding:10px 20px;white-space:nowrap;background:#102a4ee6;border:1px solid #f3dfbd66;border-radius:99px;pointer-events:none}
+#note:empty{display:none}
 .page{max-width:36rem;margin:auto;padding:24px}
 .page button,.page a{display:inline-block;margin:8px;padding:14px 22px;font:inherit;color:#05070d;background:#f3dfbd;border:0;border-radius:8px;text-decoration:none}
 [hidden]{display:none!important}
