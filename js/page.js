@@ -9,12 +9,15 @@
   const done = document.getElementById("done");
   const ready = document.getElementById("ready");
   ready.addEventListener("click", () => {
+    Sound.ready();
     done.hidden = false;
     ready.hidden = true;
   });
   done.addEventListener("click", () => {
     const isNew = n > Progress.count();
+    done.disabled = true;
     Progress.complete(n);
-    location.href = `${root}index.html${isNew ? `?new=${n}` : ""}`;
+    Sound.complete();
+    setTimeout(() => location.href = `${root}index.html${isNew ? `?new=${n}` : ""}`, 800);
   });
 })();
