@@ -19,8 +19,8 @@ body{margin:0;min-height:100vh;font-family:Fredoka,sans-serif;text-align:center;
 @keyframes ray{from{opacity:1;translate:0}to{opacity:0;translate:0 -130px}}
 .star:focus-visible{filter:drop-shadow(0 0 12px #8cf)}
 #reset{position:fixed;top:4px;right:4px;width:44px;height:44px;background:none;border:0;color:#d33;font-size:12px;opacity:.3}
-#note{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;translate:-50%;margin:0;padding:10px 20px;white-space:nowrap;background:#102a4ee6;border:1px solid #f3dfbd66;border-radius:99px;pointer-events:none}
-#note:empty{display:none}
+#note{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;translate:-50%;margin:0;padding:10px 20px;white-space:nowrap;background:#102a4ee6;border:1px solid #f3dfbd66;border-radius:99px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+#note.show{opacity:1;visibility:visible;transition-duration:.2s}
 .page{max-width:36rem;margin:auto;padding:24px}
 .page button,.page a{display:inline-block;margin:8px;padding:14px 22px;font:inherit;color:#05070d;background:#f3dfbd;border:0;border-radius:8px;text-decoration:none}
 [hidden]{display:none!important}
