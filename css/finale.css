@@ -5,12 +5,23 @@
 @keyframes appear{from{opacity:0}}
 #finale{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;box-sizing:border-box;animation:unfold .9s ease-out both}
 @keyframes unfold{from{transform:perspective(900px) rotateX(-90deg)}}
-#finale h1{margin:0;font-size:1.7rem}
+#finale h1{margin:0;font-size:min(11vw,3.5rem);color:#ffd36b;text-shadow:0 0 16px #ff9d2e;white-space:nowrap;opacity:0}
+#finale.celebrate h1{opacity:1;animation:rise .7s ease-out}
+#finale canvas{position:absolute;inset:0;z-index:-1;pointer-events:none}
 #finale svg{width:100%;flex:1;min-height:0}
 .tile{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;animation:appear .6s ease both}
-.tile polygon{fill:#d98a35;stroke:#ffe0a6;stroke-width:8;stroke-linejoin:round}
-.tile:nth-child(even) polygon{fill:#c97726}
-.tile.chosen polygon,.tile:focus-visible polygon{fill:#ffc765}
-.tile text{fill:#2b1200;font-size:32px;font-weight:600;text-anchor:middle;dominant-baseline:middle}
-#speech{margin:0;min-height:3em;padding:0 8px}
+.tile .base{fill:#c97726}
+.tile .edge{fill:none;stroke:#ffe0a6;stroke-width:8;stroke-linejoin:round}
+.tile:focus-visible .edge{stroke:#fff}
+.tile text{fill:#fff;stroke:#1a0b00;stroke-width:7;paint-order:stroke;font-size:28px;font-weight:600;text-anchor:middle}
+#talk{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:16px;box-sizing:border-box;background:#030712e6;animation:appear .3s both}
+#talk img{flex:1;min-height:0;width:100%;object-fit:contain;animation:rise .4s ease-out both}
+@keyframes rise{from{translate:0 40px;opacity:0}}
+#talk div{width:100%;max-width:32rem;box-sizing:border-box;padding:12px 16px;background:#102a4e;border:1px solid #f3dfbd;border-radius:16px}
+#talk p{margin:8px 0}
+#talk small{opacity:.6}
 #close{font:inherit;padding:12px 20px;border:0;border-radius:99px;background:#f3dfbd;color:#05070d}
+@font-face{font-family:"S-Core Dream";src:url("dream.woff") format("woff");font-display:swap}
+#talk p{font-family:"S-Core Dream",sans-serif;font-size:1.15rem;word-break:keep-all}
+#talk .korean,#talk .english{font-family:"S-Core Dream",sans-serif;color:#f5cc6a}
+#talk .korean{opacity:.5}
