@@ -1,21 +1,25 @@
-body{margin:0;min-height:100vh;font-family:Georgia,serif;text-align:center;background:#05070d;color:#f8e8cf}
+body{margin:0;min-height:100vh;font-family:Georgia,serif;text-align:center;color:#f8e8cf;background:radial-gradient(ellipse at 50% 45%,#132c52,#081530 50%,#030712) fixed #030712}
 .sky{display:grid;place-items:center;overflow:hidden}
-#map{width:96vw;height:92vh;height:92dvh;touch-action:manipulation}
-path{fill:none;stroke:#f3dfbd;stroke-width:12;stroke-linecap:round;opacity:.15}
-.inner{stroke:#888;stroke-width:44}
-path.lit{opacity:1}
-.inner.lit{opacity:.6}
-path.draw{stroke-dasharray:1;animation:draw 1.5s ease both}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.star circle{fill:#665f52}
-.star.done circle{fill:#ffd58a;stroke:#fff;stroke-width:8}
-.star.open circle{fill:#fff6e4;filter:drop-shadow(0 0 30px #ffe2a8);animation:breathe 2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-@keyframes breathe{to{transform:scale(1.4)}}
-.star{cursor:pointer}
-.star:focus-visible circle{stroke:#8cf;stroke-width:10}
-#reset{position:fixed;top:8px;right:8px;width:44px;height:44px;background:none;border:0;color:#d33;font-size:24px}
+#space{position:fixed;inset:0;width:100%;height:100lvh;pointer-events:none}
+#map{position:relative;width:96vw;height:92vh;height:92dvh;overflow:visible;touch-action:manipulation}
+.line{fill:none;stroke:#f8e3bb;stroke-width:11;stroke-linecap:round;filter:drop-shadow(0 0 5px #ffd58a)}
+.draw{stroke-dasharray:1;animation:draw 1.5s ease both}
+@keyframes draw{from{stroke-dashoffset:1;opacity:0}5%{opacity:1}to{stroke-dashoffset:0}}
+.star{cursor:pointer;fill:#8f8a80}
+.star.locked{opacity:.45}
+.star.done{fill:#ffd58a;filter:drop-shadow(0 0 7px #ffc45c)}
+.star.open{fill:#fff8e8;filter:drop-shadow(0 0 10px #ffe2a8)}
+.open .twinkle{animation:breathe 1.6s ease-in-out infinite alternate}
+.done .twinkle{animation:breathe 3s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(.85)}to{transform:scale(1.2) rotate(12deg)}}
+.arrive{animation:arrive .5s 1.4s both}
+@keyframes arrive{from{opacity:.2}}
+.ray{fill:#ffe9b8;opacity:0;animation:ray .8s ease-out both;pointer-events:none}
+@keyframes ray{from{opacity:1;translate:0}to{opacity:0;translate:0 -130px}}
+.star:focus-visible{outline:2px solid #8cf}
+#reset{position:fixed;top:4px;right:4px;width:44px;height:44px;background:none;border:0;color:#d33;font-size:12px;opacity:.3}
 #note{position:fixed;bottom:12px;left:0;right:0;margin:0}
 .page{max-width:36rem;margin:auto;padding:24px}
 .page button,.page a{display:inline-block;margin:8px;padding:14px 22px;font:inherit;color:#05070d;background:#f3dfbd;border:0;border-radius:8px;text-decoration:none}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.ray{display:none}}
