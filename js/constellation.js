@@ -73,7 +73,7 @@ function render() {
 function finale() {
   Sound.finale();
   map.insertAdjacentHTML("afterbegin", [outline[14], ...inner].map((d, i) => line(d, "draw", i * .25)).join(""));
-  notify("🥐 Finale coming soon.");
+  Finale.play(map, render);
 }
 
 function choose(i) {
