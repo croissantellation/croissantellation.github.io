@@ -1,32 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Croissantellation</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #10182c;
-      color: #f3e6c7;
-      font-family: Georgia, serif;
-      text-align: center;
-    }
-    main { padding: 24px; }
-    h1 { font-size: clamp(2rem, 8vw, 4rem); }
-    p { color: #d6bd87; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Croissantellation</title>
+<link rel="stylesheet" href="css/global.css">
 </head>
-<body>
-  <main>
-    <p>✦ A CELESTIAL COLLECTION ✦</p>
-    <h1>Croissantellation</h1>
-    <p>Something extraordinary is being charted...</p>
-    🥐
-  </main>
+<body class="sky">
+<button id="reset" aria-label="Reset progress">★</button>
+<svg id="map" viewBox="20 190 1890 1540" aria-label="Constellation"></svg>
+<p id="note" role="status"></p>
+<script src="js/progress.js"></script>
+<script src="js/constellation.js"></script>
 </body>
 </html>
