@@ -1,5 +1,4 @@
 const Finale = (() => {
-  const lines = {};
   const left = [
     ["Heathcliff", "110,150 225,95 190,325 40,330", 137, 240],
     ["Yi Sang", "225,95 340,40 350,320 190,325", 277, 210],
@@ -17,6 +16,40 @@ const Finale = (() => {
     ["Vergilius", "340,800 660,800 710,1150 500,1260 290,1150", 500, 990]
   ];
   let timers = [];
+  const key = name => name.normalize("NFD").replace(/[^a-z]/gi, "").toLowerCase();
+  const korean = "새해 복 많이 받아, 최고의 크루아상!";
+  const english = "Happy New Year's to the best Croissant!";
+  let voice;
+  function speak(file) {
+    voice?.pause();
+    voice = new Audio(`voice/${file}.mp3`);
+    voice.play().catch(() => {});
+  }
+
+  function tileMarkup([name, points, x, y], i) {
+    const corners = points.split(" ").map(p => p.split(",").map(Number));
+    const xs = corners.map(c => c[0]);
+    const ys = corners.map(c => c[1]);
+    const left = Math.min(...xs);
+    const top = Math.min(...ys);
+    const art = `<clipPath id="clip${i}"><polygon points="${points}"/></clipPath><image href="art/tile_${key(name)}.webp" x="${left}" y="${top}" width="${Math.max(...xs) - left}" height="${Math.max(...ys) - top}" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip${i})"/>`;
+    const labelY = y + 80;
+    return `<g class="tile" tabindex="0" role="button" data-name="${name}" style="animation-delay:${.8 + i * .18}s"><polygon class="base" points="${points}"/>${art}<polygon class="edge" points="${points}"/><text x="${x}" y="${labelY}">${name.split(" ").map((word, row) => `<tspan x="${x}" dy="${row ? 30 : 0}">${word}</tspan>`).join("")}</text></g>`;
+  }
+
+  function talk(view, name) {
+    view.querySelector("#talk")?.remove();
+    const panel = document.createElement("div");
+    panel.id = "talk";
+    const words = `<p class="korean" lang="ko">${korean}</p><p class="english">${english}</p>`;
+    panel.innerHTML = `<img src="art/talk_${key(name)}.webp" alt="${name}"><div><strong>${name}</strong>${words}<small>Fan-made audio · Tap to close</small></div>`;
+    panel.addEventListener("click", () => {
+      voice?.pause();
+      panel.remove();
+    });
+    view.append(panel);
+    speak(key(name));
+  }
   const after = (ms, action) => timers.push(setTimeout(action, ms));
 
   function shootingStar(map) {
@@ -39,27 +72,62 @@ const Finale = (() => {
     map.insertAdjacentHTML("beforeend", `<image id="pastry" href="croissant.png" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`);
   }
 
+  function fireworks(view) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    view.prepend(canvas);
+    const pen = canvas.getContext("2d");
+    let sparks = [];
+    let next = 0;
+    const frame = time => {
+      if (!canvas.isConnected) return;
+      if (time > next) {
+        next = time + 600;
+        const x = canvas.width * (.1 + Math.random() * .8);
+        const y = canvas.height * (.08 + Math.random() * .6);
+        const hue = Math.random() * 360;
+        for (let i = 0; i < 40; i++) {
+          const angle = i / 40 * Math.PI * 2;
+          const speed = 1 + Math.random() * 3;
+          sparks.push({ x, y, hue, dx: Math.cos(angle) * speed, dy: Math.sin(angle) * speed, life: 1 });
+        }
+      }
+      pen.clearRect(0, 0, canvas.width, canvas.height);
+      sparks = sparks.filter(spark => (spark.life -= .015) > 0);
+      for (const spark of sparks) {
+        spark.x += spark.dx;
+        spark.y += spark.dy;
+        spark.dy += .03;
+        pen.fillStyle = `hsla(${spark.hue}, 100%, 70%, ${spark.life})`;
+        pen.fillRect(spark.x, spark.y, 3, 3);
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+
   function flatten(map, onClose) {
     const view = document.createElement("div");
     view.id = "finale";
     view.innerHTML = `<h1>Happy New Year!</h1>
-      <svg viewBox="0 20 1000 1260">${tiles.map(([name, points, x, y], i) =>
-        `<g class="tile" tabindex="0" role="button" data-name="${name}" style="animation-delay:${.8 + i * .18}s"><polygon points="${points}"/><text x="${x}" y="${y}">${name.split(" ").map((word, row) => `<tspan x="${x}" dy="${row ? 34 : 0}">${word}</tspan>`).join("")}</text></g>`).join("")}</svg>
-      <p id="speech">Tap a character</p>
+      <svg viewBox="0 20 1000 1260">${tiles.map(tileMarkup).join("")}</svg>
+      <p>Tap a character</p>
       <button id="close">Back to the stars</button>`;
     document.body.append(view);
+    after(800 + tiles.length * 180 + 600, () => {
+      view.classList.add("celebrate");
+      fireworks(view);
+    });
     map.classList.add("away");
+    after(800 + tiles.findIndex(tile => tile[0] === "Dante") * 180, () => speak("tick"));
     view.addEventListener("click", event => {
       const tile = event.target.closest(".tile");
-      if (tile) {
-        const name = tile.dataset.name;
-        view.querySelector(".chosen")?.classList.remove("chosen");
-        tile.classList.add("chosen");
-        view.querySelector("#speech").textContent = `${name}: ${lines[name] || "[line goes here]"}`;
-        Sound.ready();
-      }
+      if (tile) talk(view, tile.dataset.name);
       if (event.target.id === "close") {
         timers.forEach(clearTimeout);
+        voice?.pause();
         view.remove();
         map.classList.remove("away", "turn");
         onClose();
