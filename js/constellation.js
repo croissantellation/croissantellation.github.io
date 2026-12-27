@@ -1,20 +1,30 @@
-const stars = [[649,303],[628,506],[658,598],[814,678],[1169,667],[1292,580],[1324,484],[1280,290],[1711,440],[1796,890],[1415,1405],[956,1664],[549,1401],[189,922],[249,471]];
+const tallness = Math.min(1.35, Math.max(1, innerHeight / innerWidth * .65));
+const tall = path => path.replace(/(\d+)[ ,](\d+)/g, (_, x, y) => `${x} ${Math.round(y * tallness)}`);
+const points = [[650,295],[617,495],[648,589],[787,672],[1143,672],[1282,589],[1313,495],[1280,295],[1696,455],[1769,905],[1398,1403],[965,1664],[532,1403],[161,905],[234,455]];
+const stars = points.map(([x, y]) => [x, Math.round(y * tallness)]);
 const outline = [
-  "C680 370 660 440 628 506","Q655 545 658 598","C720 600 770 640 814 678","C880 610 1080 600 1169 667",
-  "C1200 640 1240 600 1292 580","C1290 560 1305 520 1324 484","C1275 420 1245 370 1280 290","C1450 230 1570 290 1711 440",
-  "C1850 560 1900 800 1796 890","C1760 1150 1640 1380 1415 1405","C1300 1580 1180 1690 956 1664","C800 1630 640 1530 549 1401",
-  "C300 1370 130 1120 189 922","C60 830 60 560 249 471","C260 320 500 210 649 303"
-].map((curve, i) => `M${stars[i]}${curve}`);
+  "C680 365 650 430 617 495","Q645 535 648 589","C710 592 750 635 787 672","C860 605 1070 605 1143 672",
+  "C1180 635 1220 592 1282 589","Q1285 535 1313 495","C1280 430 1250 365 1280 295","C1430 205 1670 320 1696 455",
+  "C1880 560 1880 820 1769 905","C1810 1120 1630 1370 1398 1403","C1290 1530 1140 1640 965 1664","C790 1640 640 1530 532 1403",
+  "C300 1370 120 1120 161 905","C50 820 50 560 234 455","C260 320 500 205 650 295"
+].map((curve, i) => tall(`M${points[i]}${curve}`));
 const inner = [
-  "M240 473C380 420 500 440 637 503","M181 915C330 700 500 620 660 601","M810 675C660 870 520 1200 541 1406",
-  "M1168 678C1340 850 1450 1220 1425 1394","M1290 595C1450 600 1650 770 1800 880","M1320 489C1450 420 1600 400 1710 445"
-];
+  "M234 455C380 405 500 430 617 495","M161 905C320 690 490 620 648 589","M787 672C660 870 520 1200 532 1403",
+  "M1143 672C1270 870 1410 1200 1398 1403","M1282 589C1440 620 1610 690 1769 905","M1313 495C1430 430 1550 405 1696 455"
+].map(tall);
 const sparkle = "M0-1C.1-.3.3-.1 1 0C.3.1.1.3 0 1C-.1.3-.3.1-1 0C-.3-.1-.1-.3 0-1Z";
 const map = document.getElementById("map");
-map.setAttribute("viewBox", "80 210 1790 1520");
+map.setAttribute("viewBox", `70 ${200 * tallness} 1790 ${1540 * tallness}`);
 const note = document.getElementById("note");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let busy = false;
+let noteTimer;
+
+function notify(message) {
+  note.textContent = message;
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(() => note.textContent = "", 2000);
+}
 
 function drawSky() {
   const sky = document.createElement("canvas");
@@ -62,14 +72,14 @@ function render() {
 function finale() {
   Sound.finale();
   map.insertAdjacentHTML("afterbegin", [outline[14], ...inner].map((d, i) => line(d, "draw", i * .25)).join(""));
-  note.textContent = "🥐 Finale coming soon.";
+  notify("🥐 Finale coming soon.");
 }
 
 function choose(i) {
   if (busy) return;
   if (state(i) === "locked") {
     Sound.locked();
-    note.textContent = "🔒 This star is still locked.";
+    notify("🔒 This star is still locked.");
     return;
   }
   busy = true;
@@ -79,6 +89,7 @@ function choose(i) {
   setTimeout(() => location.href = i === 0 ? "stars/terms/index.html" : `soon.html?n=${i + 1}`, 500);
 }
 
+map.addEventListener("mousedown", event => event.preventDefault());
 map.addEventListener("click", event => {
   const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(map.getScreenCTM().inverse());
   const distances = stars.map(([x, y]) => Math.hypot(point.x - x, point.y - y));
