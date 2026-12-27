@@ -9,32 +9,73 @@ const inner = [
   "M240 473C380 420 500 440 637 503","M181 915C330 700 500 620 660 601","M810 675C660 870 520 1200 541 1406",
   "M1168 678C1340 850 1450 1220 1425 1394","M1290 595C1450 600 1650 770 1800 880","M1320 489C1450 420 1600 400 1710 445"
 ];
-const curve22 = "M650 300C500 300 350 450 355 630C370 900 650 1140 965 1140C1280 1140 1580 870 1578 600C1575 450 1420 300 1278 298";
+const sparkle = "M0-1C.1-.3.3-.1 1 0C.3.1.1.3 0 1C-.1.3-.3.1-1 0C-.3-.1-.1-.3 0-1Z";
 const map = document.getElementById("map");
 const note = document.getElementById("note");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let busy = false;
+
+function drawSky() {
+  const sky = document.createElement("canvas");
+  sky.id = "space";
+  sky.width = innerWidth * devicePixelRatio;
+  sky.height = screen.height * devicePixelRatio;
+  const pen = sky.getContext("2d");
+  for (let i = 0; i < 420; i++) {
+    pen.fillStyle = `rgba(${i % 5 ? "255,255,255" : "130,170,255"},${.2 + Math.random() * .5})`;
+    pen.beginPath();
+    pen.arc(Math.random() * sky.width, Math.random() * sky.height, (.3 + Math.random() ** 3) * devicePixelRatio, 0, 7);
+    pen.fill();
+  }
+  document.body.prepend(sky);
+}
 
 const state = i => i < Progress.count() ? "done" : i === Progress.count() ? "open" : "locked";
+const line = (d, extra = "", delay = 0) => `<path class="line ${extra}" pathLength="1" style="animation-delay:${delay}s" d="${d}"/>`;
+
+function burst([x, y], delay) {
+  const rays = Array.from({ length: 10 }, (_, i) =>
+    `<g transform="rotate(${i * 36})"><path class="ray" style="animation-delay:${delay}s" transform="scale(18)" d="${sparkle}"/></g>`).join("");
+  return `<g transform="translate(${x} ${y})">${rays}</g>`;
+}
 
 function render() {
+  busy = false;
   const done = Progress.count();
-  const fresh = Number(new URLSearchParams(location.search).get("new"));
-  const all = Progress.finaleAvailable() ? " lit" : "";
+  const fresh = done > 0 && Number(new URLSearchParams(location.search).get("new")) === done;
   map.innerHTML =
-    `<path class="inner${all}" d="${curve22}"/>` +
-    inner.map(d => `<path class="${all}" d="${d}"/>`).join("") +
-    outline.map((d, i) => `<path pathLength="1" class="${i < done ? "lit" : ""}${i + 1 === fresh && i < done ? " draw" : ""}" d="${d}"/>`).join("") +
-    stars.map(([x, y], i) => `<g class="star ${state(i)}" data-i="${i}" tabindex="0" role="button" aria-label="Star ${i + 1}, ${state(i)}"><circle cx="${x}" cy="${y}" r="${state(i) === "locked" ? 22 : 36}"/></g>`).join("");
+    outline.slice(0, done).map((d, i) => line(d, fresh && i === done - 1 ? "draw" : "")).join("") +
+    stars.map(([x, y], i) => {
+      const status = state(i);
+      const size = { done: 48, open: 75, locked: 28 }[status];
+      const arriving = fresh && i === done ? "arrive" : "";
+      return `<g class="star ${status} ${arriving}" data-i="${i}" tabindex="0" role="button" aria-label="Star ${i + 1}, ${status}" transform="translate(${x} ${y})"><g class="twinkle"><path transform="scale(${size})" d="${sparkle}"/><circle r="${size / 5}"/></g></g>`;
+    }).join("") +
+    (fresh && !calm ? burst(stars[done], 1.5) : "");
+  if (fresh) {
+    history.replaceState(null, "", "index.html");
+    setTimeout(Sound.ready, 1500);
+  }
+}
+
+function finale() {
+  Sound.finale();
+  map.insertAdjacentHTML("afterbegin", [outline[14], ...inner].map((d, i) => line(d, "draw", i * .25)).join(""));
+  note.textContent = "🥐 Finale coming soon.";
 }
 
 function choose(i) {
+  if (busy) return;
   if (state(i) === "locked") {
+    Sound.locked();
     note.textContent = "🔒 This star is still locked.";
-  } else if (i === 14) {
-    map.querySelectorAll("path").forEach(p => p.classList.add("lit"));
-    note.textContent = "🥐 Finale coming soon.";
-  } else {
-    location.href = i === 0 ? "stars/terms/index.html" : `soon.html?n=${i + 1}`;
+    return;
   }
+  busy = true;
+  if (i === 14) return finale();
+  Sound.open();
+  map.insertAdjacentHTML("beforeend", burst(stars[i], 0));
+  setTimeout(() => location.href = i === 0 ? "stars/terms/index.html" : `soon.html?n=${i + 1}`, 500);
 }
 
 map.addEventListener("click", event => {
@@ -52,4 +93,5 @@ document.getElementById("reset").addEventListener("click", () => {
     location.href = "index.html";
   }
 });
+drawSky();
 addEventListener("pageshow", render);
