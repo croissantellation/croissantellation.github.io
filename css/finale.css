@@ -1,27 +1,21 @@
-#map{transition:transform .9s ease-in}
-#map.turn{transform:perspective(900px) rotateX(90deg)}
-#map.away{visibility:hidden}
-#pastry{animation:appear 2.4s ease both}
-@keyframes appear{from{opacity:0}}
-#finale{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;box-sizing:border-box;animation:unfold .9s ease-out both}
-@keyframes unfold{from{transform:perspective(900px) rotateX(-90deg)}}
-#finale h1{margin:0;font-size:min(11vw,3.5rem);color:#ffd36b;text-shadow:0 0 16px #ff9d2e;white-space:nowrap;opacity:0}
-#finale.celebrate h1{opacity:1;animation:rise .7s ease-out}
-#finale canvas{position:absolute;inset:0;z-index:-1;pointer-events:none}
-#finale svg{width:100%;flex:1;min-height:0}
-.tile{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;animation:appear .6s ease both}
-.tile .base{fill:#c97726}
-.tile .edge{fill:none;stroke:#ffe0a6;stroke-width:8;stroke-linejoin:round}
-.tile:focus-visible .edge{stroke:#fff}
-.tile text{fill:#fff;stroke:#1a0b00;stroke-width:7;paint-order:stroke;font-size:28px;font-weight:600;text-anchor:middle}
-#talk{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:16px;box-sizing:border-box;background:#030712e6;animation:appear .3s both}
-#talk img{flex:1;min-height:0;width:100%;object-fit:contain;animation:rise .4s ease-out both}
-@keyframes rise{from{translate:0 40px;opacity:0}}
-#talk div{width:100%;max-width:32rem;box-sizing:border-box;padding:12px 16px;background:#102a4e;border:1px solid #f3dfbd;border-radius:16px}
-#talk p{margin:8px 0}
-#talk small{opacity:.6}
-#close{font:inherit;padding:12px 20px;border:0;border-radius:99px;background:#f3dfbd;color:#05070d}
 @font-face{font-family:"S-Core Dream";src:url("dream.woff") format("woff");font-display:swap}
-#talk p{font-family:"S-Core Dream",sans-serif;font-size:1.15rem;word-break:keep-all}
-#talk .korean,#talk .english{font-family:"S-Core Dream",sans-serif;color:#f5cc6a}
+#cast,#finale,#talk{font-family:"S-Core Dream",sans-serif}
+.trail{fill:none;stroke:#fff1c9;stroke-width:26;stroke-linecap:round;filter:drop-shadow(0 0 14px #ffd58a)}
+.comet{fill:#fff;filter:drop-shadow(0 0 12px #ffd58a)}
+.tile{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.cell{fill:#14264a;stroke:#f8e3bb;stroke-width:11;stroke-linejoin:round}
+.frame{fill:none;stroke:#f8e3bb;stroke-width:11}
+.tile:focus-visible .frame{stroke:#fff}
+.tile text{fill:#fff;font-size:50px;text-anchor:middle}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.party #reset{visibility:hidden}
+#finale{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:20px 8px;box-sizing:border-box;pointer-events:none}
+#finale h1{margin:0;font-size:min(9.5vw,3.2rem);color:#ffd36b;text-shadow:0 0 16px #ff9d2e;white-space:nowrap}
+#finale p{margin:auto 0 10px}
+#finale button{pointer-events:auto;font:inherit;padding:12px 20px;border:0;border-radius:99px;background:#f3dfbd;color:#05070d}
+#talk{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:16px;box-sizing:border-box;background:#030712ee;z-index:2}
+#talk img{flex:1;min-height:0;width:100%;object-fit:contain}
+#talk div{width:100%;max-width:32rem;box-sizing:border-box;padding:12px 16px;background:#102a4e;border:1px solid #f3dfbd;border-radius:16px}
+#talk p{margin:8px 0;font-size:1.1rem;color:#f5cc6a;word-break:keep-all}
 #talk .korean{opacity:.5}
+#talk small{opacity:.6}
