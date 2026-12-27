@@ -23,7 +23,8 @@ let noteTimer;
 function notify(message) {
   note.textContent = message;
   clearTimeout(noteTimer);
-  noteTimer = setTimeout(() => note.textContent = "", 2000);
+  note.classList.add("show");
+  noteTimer = setTimeout(() => note.classList.remove("show"), 2000);
 }
 
 function drawSky() {
