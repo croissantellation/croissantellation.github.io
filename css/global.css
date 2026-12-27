@@ -5,8 +5,8 @@ body{margin:0;min-height:100vh;font-family:Georgia,serif;text-align:center;color
 .line{fill:none;stroke:#f8e3bb;stroke-width:11;stroke-linecap:round;filter:drop-shadow(0 0 5px #ffd58a)}
 .draw{stroke-dasharray:1;animation:draw 1.5s ease both}
 @keyframes draw{from{stroke-dashoffset:1;opacity:0}5%{opacity:1}to{stroke-dashoffset:0}}
-.star{cursor:pointer;fill:#8f8a80}
-.star.locked{opacity:.45}
+.star{cursor:pointer;fill:#c9bfa8}
+.star.locked{opacity:.7}
 .star.done{fill:#ffd58a;filter:drop-shadow(0 0 7px #ffc45c)}
 .star.open{fill:#fff8e8;filter:drop-shadow(0 0 10px #ffe2a8)}
 .open .twinkle{animation:breathe 1.6s ease-in-out infinite alternate}
